@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            margin: 0;
+        }
+
+        header {
+            background: #243b55;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #243b55;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #41658a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #243b55;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Automatic Attendance Management System</h1>
+</header>
+
+<div class="container">
+
+    <h2>Student Attendance Dashboard</h2>
+
+    <h3>Add Student Details</h3>
+
+    <input type="text" id="name" placeholder="Student Name">
+
+    <input type="text" id="roll" placeholder="Roll Number">
+
+    <input type="date" id="date">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h3>Attendance List</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="attendanceList">
+        </tbody>
+    </table>
+
+</div>
+
+<footer>
+    <p>© 2026 Attendance Management System</p>
+</footer>
+
+<script>
+
+    function addStudent() {
+
+        let name = document.getElementById("name").value;
+        let roll = document.getElementById("roll").value;
+        let date = document.getElementById("date").value;
+
+        if (name === "" || roll === "" || date === "") {
+            alert("Please enter all details!");
+            return;
+        }
+
+        let table = document.getElementById("attendanceList");
+
+        let row = table.insertRow();
+
+        row.innerHTML = `
+            <td>${roll}</td>
+            <td>${name}</td>
+            <td>${date}</td>
+            <td>
+                <select onchange="changeStatus(this)">
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </td>
+            <td>
+                <button onclick="this.parentElement.parentElement.remove()">
+                    Delete
+                </button>
+            </td>
+        `;
+
+        document.getElementById("name").value = "";
+        document.getElementById("roll").value = "";
+    }
+
+    function changeStatus(select) {
+
+        if (select.value === "Present") {
+            select.style.color = "green";
+        } else {
+            select.style.color = "red";
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
